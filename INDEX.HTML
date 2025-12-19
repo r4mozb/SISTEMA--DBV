@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Teste de Áreas do Clube</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f2f2;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+header {
+    background: #1e3a8a;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    width: 100%;
+}
+
+button {
+    padding: 10px 20px;
+    margin: 10px;
+    cursor: pointer;
+    background: #1e3a8a;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+
+button:hover {
+    background: #162d6a;
+}
+
+#acessoContainer {
+    display: flex;
+    justify-content: center;
+    margin: 30px 0;
+}
+
+#loginContainer {
+    display: none;
+    margin-bottom: 30px;
+}
+
+.area {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    width: 90%;
+    max-width: 800px;
+    margin-bottom: 50px;
+}
+
+.container {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    margin: 10px;
+    width: 100%;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Clube de Desbravadores Herdeiros do Rei</h1>
+</header>
+
+<!-- Botões de Acesso -->
+<div id="acessoContainer">
+    <button onclick="mostrarLogin('instrutor')">Área de Instrutores</button>
+    <button onclick="mostrarLogin('administracao')">Área Administrativa</button>
+</div>
+
+<!-- Login -->
+<div id="loginContainer">
+    <input type="text" id="codigoAcesso" placeholder="Digite o código">
+    <button onclick="entrar()">Entrar</button>
+</div>
+
+<!-- Área de Instrutores -->
+<div id="areaInstrutores" class="area">
+    <div class="container">
+        <h2>Área de Instrutores</h2>
+        <p>Gestão de Unidades:</p>
+        <ul>
+            <li>Adicionar/Excluir Unidade</li>
+        </ul>
+        <p>Cadastro de Membros:</p>
+        <ul>
+            <li>Adicionar/Editar/Excluir Membro</li>
+            <li>Definir Unidade e Classe</li>
+        </ul>
+        <p>Especialidades:</p>
+        <ul>
+            <li>Vincular Especialidades a Membros</li>
+            <li>Editar/Remover Especialidades</li>
+        </ul>
+    </div>
+</div>
+
+<!-- Área Administrativa -->
+<div id="areaAdministracao" class="area">
+    <div class="container">
+        <h2>Área Administrativa</h2>
+        <p>Mensalidades:</p>
+        <ul>
+            <li>Adicionar/Editar Mensalidades</li>
+            <li>Marcar Pendente/Pago</li>
+        </ul>
+        <p>Caixa:</p>
+        <ul>
+            <li>Adicionar Entradas e Saídas</li>
+            <li>Editar Valores</li>
+            <li>Visualizar Total</li>
+        </ul>
+        <p>Custos:</p>
+        <ul>
+            <li>Registrar Gastos</li>
+            <li>Editar Valores por Setor</li>
+        </ul>
+        <p>Patrimônio:</p>
+        <ul>
+            <li>Registrar Valores Entrados e Saídos</li>
+            <li>Calcular Saldo Mensal e do Ano Anterior</li>
+        </ul>
+        <p>Atas e Atos:</p>
+        <ul>
+            <li>Adicionar Documento (Data, Hora, Nome da Reunião)</li>
+            <li>Assuntos Tratados, Membros Presentes, Relatório da Reunião</li>
+        </ul>
+    </div>
+</div>
+
+<script>
+let areaAtual = '';
+
+function mostrarLogin(area) {
+    areaAtual = area;
+    document.getElementById('loginContainer').style.display = 'block';
+}
+
+function entrar() {
+    const codigo = document.getElementById('codigoAcesso').value.trim();
+    if ((areaAtual === 'instrutor' && codigo === 'INS001') ||
+        (areaAtual === 'administracao' && codigo === 'HRD000')) {
+        document.getElementById('loginContainer').style.display = 'none';
+        document.getElementById('acessoContainer').style.display = 'none';
+        if (areaAtual === 'instrutor') {
+            document.getElementById('areaInstrutores').style.display = 'flex';
+        } else {
+            document.getElementById('areaAdministracao').style.display = 'flex';
+        }
+    } else {
+        alert('Código de acesso incorreto!');
+    }
+}
+</script>
+
+</body>
+</html>
